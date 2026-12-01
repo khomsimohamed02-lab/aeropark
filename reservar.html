@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservar plaza | AeroPark</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="booking-page">
+  <!-- Navbar compartida con la página de inicio -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-aero">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html"><span class="brand-mark">A</span> AeroPark</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Abrir menú"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link active" href="reservar.html">Reservar</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Cabecera de la plantilla de formulario / checkout -->
+  <header class="booking-header">
+    <div class="container">
+      <span class="section-kicker text-warning">Reserva online</span>
+      <h1 class="fw-bold text-white mt-2">Reserva tu plaza</h1>
+      <p class="text-white-75 mb-0">Completa los datos para dejar tu vehículo en buenas manos.</p>
+    </div>
+  </header>
+
+  <main class="container booking-layout py-5">
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-8">
+        <!-- Formulario con validación HTML5 y JavaScript -->
+        <form id="bookingForm" class="booking-form needs-validation" novalidate>
+          <section class="form-panel">
+            <div class="form-section-title"><span class="form-step">1</span><div><h2 class="h5 fw-bold mb-1">Fechas y parking</h2><p class="small text-secondary mb-0">¿Cuándo necesitas tu plaza?</p></div></div>
+            <div class="row g-3 mt-2">
+              <div class="col-md-6"><label for="airport" class="form-label">Aeropuerto</label><select class="form-select" id="airport" required><option value="Aeropuerto Federico García Lorca Granada-Jaén">Granada (GRX)</option><option value="Aeropuerto de Málaga-Costa del Sol">Málaga (AGP)</option><option value="Aeropuerto Adolfo Suárez Madrid-Barajas">Madrid (MAD)</option></select><div class="invalid-feedback">Selecciona un aeropuerto.</div></div>
+              <div class="col-md-6"><label for="parkingType" class="form-label">Tipo de parking</label><select class="form-select" id="parkingType" required><option value="exterior" data-price="6.5">Exterior · 6,50 €/día</option><option value="cubierto" data-price="9">Cubierto · 9,00 €/día</option><option value="premium" data-price="14">Premium · 14,00 €/día</option></select></div>
+              <div class="col-md-6"><label for="entryDate" class="form-label">Fecha y hora de entrada</label><input class="form-control" type="datetime-local" id="entryDate" required><div class="invalid-feedback">Indica la fecha de entrada.</div></div>
+              <div class="col-md-6"><label for="exitDate" class="form-label">Fecha y hora de salida</label><input class="form-control" type="datetime-local" id="exitDate" required><div class="invalid-feedback">La salida debe ser posterior a la entrada.</div></div>
+            </div>
+          </section>
+
+          <section class="form-panel">
+            <div class="form-section-title"><span class="form-step">2</span><div><h2 class="h5 fw-bold mb-1">Datos del pasajero</h2><p class="small text-secondary mb-0">Información de contacto del titular.</p></div></div>
+            <div class="row g-3 mt-2">
+              <div class="col-md-6"><label for="fullName" class="form-label">Nombre y apellidos</label><input class="form-control" id="fullName" type="text" placeholder="Ej. Laura García López" required minlength="3"><div class="invalid-feedback">Introduce tu nombre completo.</div></div>
+              <div class="col-md-6"><label for="dni" class="form-label">DNI / Pasaporte</label><input class="form-control" id="dni" type="text" placeholder="12345678A" required minlength="5"><div class="invalid-feedback">Introduce un documento válido.</div></div>
+              <div class="col-md-6"><label for="email" class="form-label">Correo electrónico</label><input class="form-control" id="email" type="email" placeholder="nombre@correo.com" required><div class="invalid-feedback">Introduce un correo válido.</div></div>
+              <div class="col-md-6"><label for="phone" class="form-label">Teléfono</label><input class="form-control" id="phone" type="tel" placeholder="600 123 456" pattern="[0-9 +()-]{9,}" required><div class="invalid-feedback">Introduce un teléfono válido.</div></div>
+            </div>
+          </section>
+
+          <section class="form-panel">
+            <div class="form-section-title"><span class="form-step">3</span><div><h2 class="h5 fw-bold mb-1">Datos del vuelo</h2><p class="small text-secondary mb-0">Necesarios para coordinar tu llegada.</p></div></div>
+            <div class="row g-3 mt-2">
+              <div class="col-md-4"><label for="airline" class="form-label">Aerolínea</label><input class="form-control" id="airline" type="text" placeholder="Ej. Iberia" required><div class="invalid-feedback">Indica la aerolínea.</div></div>
+              <div class="col-md-4"><label for="flightNumber" class="form-label">N.º de vuelo</label><input class="form-control" id="flightNumber" type="text" placeholder="IB1234" required><div class="invalid-feedback">Indica el número de vuelo.</div></div>
+              <div class="col-md-4"><label for="flightDestination" class="form-label">Destino</label><input class="form-control" id="flightDestination" type="text" placeholder="Barcelona" required><div class="invalid-feedback">Indica el destino.</div></div>
+            </div>
+          </section>
+
+          <section class="form-panel">
+            <div class="form-section-title"><span class="form-step">4</span><div><h2 class="h5 fw-bold mb-1">Datos del vehículo</h2><p class="small text-secondary mb-0">Identificaremos tu coche a la llegada.</p></div></div>
+            <div class="row g-3 mt-2">
+              <div class="col-md-4"><label for="plate" class="form-label">Matrícula</label><input class="form-control text-uppercase" id="plate" type="text" placeholder="1234 ABC" required><div class="invalid-feedback">Introduce la matrícula.</div></div>
+              <div class="col-md-4"><label for="vehicle" class="form-label">Marca y modelo</label><input class="form-control" id="vehicle" type="text" placeholder="Seat León" required><div class="invalid-feedback">Indica el vehículo.</div></div>
+              <div class="col-md-4"><label for="color" class="form-label">Color</label><input class="form-control" id="color" type="text" placeholder="Blanco" required><div class="invalid-feedback">Indica el color.</div></div>
+            </div>
+          </section>
+
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" value="" id="terms" required>
+            <label class="form-check-label small" for="terms">He revisado los datos y acepto las condiciones de la reserva.</label>
+            <div class="invalid-feedback">Debes aceptar las condiciones para continuar.</div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg w-100">Confirmar reserva <span aria-hidden="true">→</span></button>
+          <p class="text-secondary text-center small mt-3 mb-0">Demostración académica: no se realiza ningún cobro real.</p>
+        </form>
+      </div>
+
+      <!-- Resumen lateral tipo checkout -->
+      <aside class="col-lg-4">
+        <div class="summary-card">
+          <span class="badge text-bg-success mb-3">Precio estimado</span>
+          <h2 class="h5 fw-bold">Resumen de tu estancia</h2>
+          <p class="text-secondary small">El precio se actualiza al seleccionar el tipo de parking y las fechas.</p>
+          <div class="summary-line"><span>Modalidad</span><strong id="summaryType">Exterior</strong></div>
+          <div class="summary-line"><span>Duración</span><strong id="summaryDays">1 día</strong></div>
+          <div class="summary-line"><span>Precio por día</span><strong id="summaryRate">6,50 €</strong></div>
+          <hr>
+          <div class="d-flex justify-content-between align-items-center"><span class="fw-semibold">Total estimado</span><strong class="summary-total" id="summaryTotal">6,50 €</strong></div>
+          <div class="summary-note mt-3"><span>🔒</span> Tus datos se utilizan únicamente para esta demostración de reserva.</div>
+        </div>
+        <div class="help-card mt-3"><strong>¿Necesitas ayuda?</strong><p class="small text-secondary mb-0 mt-1">Revisa que las fechas y los datos del vuelo sean correctos antes de confirmar.</p></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer-aero"><div class="container d-flex flex-column flex-md-row justify-content-between gap-2"><span><strong>AeroPark</strong> · Parking de aeropuerto</span><a href="index.html" class="footer-link">Volver al inicio</a></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

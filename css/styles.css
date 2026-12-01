@@ -1,0 +1,256 @@
+/* ==========================================================
+   AEROPARK - Hoja de estilos propia
+   Proyecto académico: selectores, cajas, tablas, imágenes,
+   tipografía, pseudoclases y diseño adaptable.
+   ========================================================== */
+
+:root {
+  --navy: #10243a;
+  --navy-light: #173653;
+  --blue: #1769aa;
+  --blue-dark: #12558c;
+  --yellow: #ffbf3f;
+  --ink: #1d2b3a;
+  --muted: #6b7886;
+  --surface: #f4f7fb;
+  --border: #e4eaf0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+a { text-decoration: none; }
+a:hover { text-decoration: none; }
+
+.navbar-aero {
+  background: var(--navy);
+  padding: .9rem 0;
+  box-shadow: 0 4px 18px rgba(8, 24, 40, .12);
+}
+
+.navbar-brand { letter-spacing: -.4px; }
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  margin-right: 5px;
+  border-radius: 9px;
+  color: var(--navy);
+  background: var(--yellow);
+  font-weight: 900;
+}
+.navbar-aero .nav-link { color: rgba(255,255,255,.78); }
+.navbar-aero .nav-link:hover,
+.navbar-aero .nav-link.active { color: #fff; }
+
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(47, 111, 157, .42), transparent 30%),
+    linear-gradient(120deg, #10243a 0%, #173c5b 100%);
+}
+.min-vh-hero { min-height: 610px; padding-top: 65px; padding-bottom: 65px; }
+.eyebrow, .section-kicker {
+  color: var(--yellow);
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #55d69e;
+}
+.text-white-75 { color: rgba(255,255,255,.76); }
+.hero-photo-wrap { position: relative; padding: 18px; }
+.hero-photo {
+  display: block;
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  border: 7px solid rgba(255,255,255,.12);
+  border-radius: 28px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.24);
+}
+.floating-card {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  min-width: 185px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: #fff;
+}
+.price-highlight { color: var(--navy); font-size: 1.9rem; font-weight: 850; }
+.price-highlight span { color: var(--muted); font-size: .85rem; font-weight: 500; }
+.hero-trust strong { display: block; color: #fff; font-size: 1.25rem; }
+.hero-trust small { color: rgba(255,255,255,.65); }
+
+.section-space { padding: 88px 0; }
+.section-heading { max-width: 620px; }
+.section-heading .section-kicker { color: var(--blue); }
+.section-heading h2 { color: var(--navy); }
+.service-card {
+  position: relative;
+  padding: 25px 20px 10px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 8px 26px rgba(19, 44, 67, .045);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 35px rgba(19, 44, 67, .11);
+}
+.featured-card { border: 2px solid var(--yellow); }
+.service-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: #edf5fc;
+  font-size: 1.7rem;
+}
+.service-price { margin: 1.25rem 0 .5rem; color: var(--blue); font-size: 1.3rem; font-weight: 800; }
+.service-price span { color: var(--muted); font-size: .8rem; font-weight: 500; }
+.how-section { background: var(--surface); }
+.step-number {
+  display: inline-grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border: 1px solid #cfe0ee;
+  border-radius: 50%;
+  color: var(--blue);
+  background: white;
+  font-size: 1.1rem;
+  font-weight: 850;
+}
+.btn-primary { background: var(--blue); border-color: var(--blue); }
+.btn-primary:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+.footer-aero { padding: 25px 0; color: #b7c5d1; background: var(--navy); font-size: .85rem; }
+.footer-aero strong { color: #fff; }
+.footer-link { color: #fff; }
+.footer-link:hover { color: var(--yellow); }
+
+/* Página de reserva: diseño checkout diferente a la landing */
+.booking-page { background: var(--surface); }
+.booking-header {
+  padding: 48px 0 55px;
+  background: linear-gradient(110deg, var(--navy), #1a4c70);
+}
+.booking-layout { max-width: 1160px; }
+.booking-form .form-panel,
+.summary-card,
+.help-card {
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgba(19, 44, 67, .045);
+}
+.form-panel { margin-bottom: 20px; }
+.form-section-title { display: flex; align-items: center; gap: 13px; }
+.form-step {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  color: var(--blue);
+  background: #eaf3fb;
+  font-weight: 850;
+}
+.form-label { color: #344658; font-size: .88rem; font-weight: 650; }
+.form-control, .form-select { min-height: 46px; border-color: #dce4ec; }
+.form-control:focus, .form-select:focus {
+  border-color: #6aa9d7;
+  box-shadow: 0 0 0 .2rem rgba(23,105,170,.12);
+}
+.summary-card { position: sticky; top: 24px; }
+.summary-line { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; color: var(--muted); font-size: .9rem; }
+.summary-line strong { color: var(--ink); text-align: right; }
+.summary-total { color: var(--blue); font-size: 1.75rem; }
+.summary-note { padding: 12px; border-radius: 10px; color: #526579; background: #f1f6fa; font-size: .78rem; }
+.help-card { padding: 18px 20px; }
+
+/* Página de justificante: formato tipo factura */
+.receipt-page { background: var(--surface); }
+.receipt-wrap { max-width: 850px; }
+.success-icon {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  color: #fff;
+  background: #21a675;
+  font-size: 2rem;
+  font-weight: 800;
+}
+.receipt-wrap .section-kicker { color: #1c9a70; }
+.receipt-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 35px rgba(19, 44, 67, .08);
+}
+.receipt-top { padding: 23px 30px; background: var(--navy); }
+.receipt-label { display: block; margin-bottom: 5px; color: var(--muted); font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.receipt-table { margin-bottom: 0; }
+.receipt-table thead th {
+  padding: 12px;
+  border-bottom: 2px solid #dfe7ef;
+  color: #607183;
+  background: #f6f8fb;
+  font-size: .75rem;
+  text-transform: uppercase;
+}
+.receipt-table tbody td { padding: 12px; border-color: #edf1f5; }
+.receipt-table tbody tr:nth-child(even) { background: #fbfcfe; }
+.invoice-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: #f0f6fb;
+}
+.invoice-total > strong { color: var(--blue); font-size: 1.8rem; }
+
+@media (max-width: 767.98px) {
+  .min-vh-hero { min-height: auto; padding-top: 55px; padding-bottom: 55px; }
+  .hero-photo { height: 270px; }
+  .hero-photo-wrap { padding: 5px 5px 25px; }
+  .floating-card { right: 0; bottom: 0; }
+  .section-space { padding: 62px 0; }
+  .booking-form .form-panel { padding: 20px; }
+  .summary-card { position: static; }
+  .receipt-top { padding: 20px; }
+}
+@media print {
+  body, .receipt-page { background: #fff !important; }
+  .navbar, .footer-aero, .no-print { display: none !important; }
+  .receipt-wrap { max-width: 100%; }
+  .receipt-card { box-shadow: none; border: 1px solid #bbb; }
+  .receipt-top { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .receipt-table thead th { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

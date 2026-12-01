@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confirmación de reserva | AeroPark</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="receipt-page">
+  <!-- Plantilla de confirmación / justificante -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-aero">
+    <div class="container"><a class="navbar-brand fw-bold" href="index.html"><span class="brand-mark">A</span> AeroPark</a><a href="index.html" class="btn btn-outline-light btn-sm">Inicio</a></div>
+  </nav>
+  <main class="container py-5">
+    <div id="receiptContent" class="receipt-wrap mx-auto">
+      <div class="text-center mb-4">
+        <div class="success-icon">✓</div>
+        <span class="section-kicker">Reserva completada</span>
+        <h1 class="h2 fw-bold mt-2">¡Tu plaza está reservada!</h1>
+        <p class="text-secondary">Este es el resumen de tu reserva. Guarda o imprime esta página.</p>
+      </div>
+      <section class="receipt-card">
+        <div class="receipt-top d-flex flex-wrap justify-content-between gap-3">
+          <div><span class="small text-white-50">LOCALIZADOR</span><div class="h4 fw-bold text-white mb-0" id="bookingCode">AP-000000</div></div>
+          <div class="text-md-end"><span class="small text-white-50">ESTADO</span><div><span class="badge text-bg-success">Confirmada (demo)</span></div></div>
+        </div>
+        <div class="p-4 p-md-5">
+          <div class="row g-4 mb-4">
+            <div class="col-md-6"><span class="receipt-label">Titular de la reserva</span><strong id="rName">—</strong><span id="rEmail" class="text-secondary small"></span></div>
+            <div class="col-md-6"><span class="receipt-label">Aeropuerto</span><strong id="rAirport">—</strong></div>
+          </div>
+          <hr>
+          <h2 class="h6 fw-bold mb-3">Estancia de parking</h2>
+          <div class="table-responsive">
+            <table class="table receipt-table align-middle">
+              <thead><tr><th>Concepto</th><th>Detalle</th></tr></thead>
+              <tbody>
+                <tr><td>Modalidad</td><td id="rType">—</td></tr>
+                <tr><td>Entrada</td><td id="rEntry">—</td></tr>
+                <tr><td>Salida</td><td id="rExit">—</td></tr>
+                <tr><td>Duración</td><td id="rDays">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <hr>
+          <div class="row g-4">
+            <div class="col-md-6"><h2 class="h6 fw-bold">Información del vuelo</h2><p class="mb-1" id="rFlight">—</p><span class="text-secondary small" id="rDestination">—</span></div>
+            <div class="col-md-6"><h2 class="h6 fw-bold">Vehículo</h2><p class="mb-1" id="rVehicle">—</p><span class="text-secondary small" id="rPlate">—</span></div>
+          </div>
+          <div class="invoice-total mt-4">
+            <div><span class="text-secondary small">TOTAL ESTIMADO</span><div class="small text-secondary">IVA incluido · Simulación académica</div></div>
+            <strong id="rTotal">0,00 €</strong>
+          </div>
+          <div class="alert alert-info mt-4 mb-0 small"><strong>Importante:</strong> Este justificante es una simulación para un proyecto educativo. No constituye una reserva comercial ni una factura fiscal.</div>
+        </div>
+      </section>
+      <div class="d-flex flex-wrap justify-content-center gap-3 mt-4 no-print">
+        <button class="btn btn-primary" onclick="window.print()">Imprimir justificante</button>
+        <a href="reservar.html" class="btn btn-outline-primary">Nueva reserva</a>
+        <a href="index.html" class="btn btn-outline-secondary">Volver al inicio</a>
+      </div>
+      <p id="emptyMessage" class="alert alert-warning mt-4 d-none">No se han encontrado datos de reserva. Vuelve al formulario para crear una nueva reserva.</p>
+    </div>
+  </main>
+  <footer class="footer-aero"><div class="container text-center">AeroPark · Proyecto académico de desarrollo web</div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
